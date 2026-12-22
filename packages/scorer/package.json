@@ -1,0 +1,19 @@
+{
+  "name": "@ysen/scorer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./scenarios/*": "./scenarios/*"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "golden": "node scripts/golden.ts",
+    "calibrate": "node --dns-result-order=ipv4first scripts/calibrate.ts",
+    "scenarios": "node --dns-result-order=ipv4first scripts/scenarios.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1"
+  }
+}
