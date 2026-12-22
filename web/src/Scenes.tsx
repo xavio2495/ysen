@@ -3,9 +3,9 @@ import { Solid } from './Solid.tsx'
 import { STAR } from './Star.tsx'
 
 const HOUSE = [
-  { shape: 'cylinder', colour: '#a89cff', name: 'Wide Walt', plan: 'Wide range, 0.30% fee' },
-  { shape: 'cone', colour: '#6a55ff', name: 'Tight Tina', plan: 'Tight range, 0.05% fee' },
-  { shape: 'cube', colour: '#d9d4ff', name: 'Sniper Tax', plan: 'Narrow range, 1.00% fee' },
+  { shape: 'cylinder', colour: '#8f80ff', name: 'Wide Walt', plan: 'Wide range, 0.30% fee' },
+  { shape: 'cone', colour: '#5b48e0', name: 'Tight Tina', plan: 'Tight range, 0.05% fee' },
+  { shape: 'cube', colour: '#cfc8ff', name: 'Sniper Tax', plan: 'Narrow range, 1.00% fee' },
 ] as const
 
 // Widths of the drifting blocks, in rows as on an editing timeline.
@@ -30,13 +30,13 @@ export const Scenes = () => (
       </div>
       <svg viewBox="0 0 640 300" role="img" aria-label="The SOL price moves through your range. It earns fees inside and nothing outside.">
         <clipPath id="band"><rect y="95" width="640" height="110" /></clipPath>
-        <rect y="95" width="640" height="110" fill="#8676ff" opacity="0.16" />
-        <path d="M0 95H640M0 205H640" stroke="#8676ff" strokeDasharray="3 5" />
+        <rect y="95" width="640" height="110" fill="#a094ff" opacity="0.1" />
+        <path d="M0 95H640M0 205H640" stroke="#a094ff" strokeDasharray="3 5" />
         <text x="18" y="84">Your range</text>
         <g className="drawn" fill="none" strokeWidth="3" strokeLinejoin="round">
-          <path d={PRICE} stroke="#5a5290" />
-          <path d={PRICE} stroke="#d9d4ff" clipPath="url(#band)" />
-          <g fill="#f0eeff" stroke="none">
+          <path d={PRICE} stroke="#5d5257" />
+          <path d={PRICE} stroke="#2ebd85" clipPath="url(#band)" />
+          <g fill="#ffebea" stroke="none">
             <text x="150" y="190">+ fees</text><text x="345" y="54">No fees</text><text x="520" y="120">+ fees</text>
           </g>
         </g>
@@ -65,8 +65,8 @@ export const Scenes = () => (
     <section className="finale">
       <div>
         <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" /></filter></defs>
-          {[['#3a22c9', 4.2], ['#1b0f7a', 3.1], ['#6a4dff', 1.9], ['#2d1ab0', 1.45], ['#9d8bff', 0.7], ['#fff', 0.24]].map(([fill, size]) => (
+          <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" /></filter></defs>
+          {[['#1a1444', 4.2], ['#0a0809', 3.1], ['#a81c30', 1.9], ['#23080f', 1.45], ['#ee4455', 0.7], ['#fff', 0.24]].map(([fill, size]) => (
             <path key={fill} d={STAR} fill={fill as string} filter="url(#glow)" transform={`translate(50 50) scale(${size}) translate(-50 -50)`} />
           ))}
         </svg>

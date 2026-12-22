@@ -5,8 +5,8 @@ const PATH = 'M1340 -60C1640 250 1330 742 800 770C250 800 -40 560 120 320C260 11
 export const Trail = () => (
   <svg className="trail" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="ribbon" x1="1" y1="0.2" x2="0" y2="0.8"><stop stopColor="#a1a5fd" /><stop offset="0.5" stopColor="#6c5bff" /><stop offset="1" stopColor="#abb0fe" /></linearGradient>
-      <radialGradient id="head" cx="0.36" cy="0.3" r="0.75"><stop stopColor="#fff" /><stop offset="0.35" stopColor="#8f90ff" /><stop offset="1" stopColor="#5739e4" /></radialGradient>
+      <linearGradient id="ribbon" x1="1" y1="0.2" x2="0" y2="0.8"><stop stopColor="#ff8a90" /><stop offset="0.5" stopColor="#e8293f" /><stop offset="1" stopColor="#5b48e0" /></linearGradient>
+      <radialGradient id="head" cx="0.36" cy="0.3" r="0.75"><stop stopColor="#fff" /><stop offset="0.35" stopColor="#f56d72" /><stop offset="1" stopColor="#b80a30" /></radialGradient>
     </defs>
     {[[420, 5, 0.35], [290, 12, 0.5], [150, 20, 0.95]].map(([length, width, opacity]) => (
       <path key={length} d={PATH} pathLength={1000} stroke="url(#ribbon)" strokeWidth={width} opacity={opacity} strokeDasharray={`${length} 3000`} style={{ '--length': length } as React.CSSProperties} />

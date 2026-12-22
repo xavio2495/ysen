@@ -18,7 +18,7 @@ const PROOF = [
 const Points = ({ items, numbered }: { items: string[][]; numbered?: boolean }) => (
   <ul className="points" style={{ '--n': items.length } as React.CSSProperties}>
     {items.map(([name, text], i) => (
-      <li className="tile" key={name}>{numbered && <em>{i + 1}</em>}<strong>{name}</strong><span>{text}</span></li>
+      <li className="tile" key={name} style={{ '--o': i - (items.length - 1) / 2 } as React.CSSProperties}>{numbered && <em>{i + 1}</em>}<strong>{name}</strong><span>{text}</span></li>
     ))}
   </ul>
 )
@@ -59,7 +59,7 @@ export default function Page() {
         </Slide>
         <section className="slide pair shot">
           <div><h2>Both sides, live</h2><p>Fees to the right, losses to the left, for your range and every rival’s, at every price.</p></div>
-          <Image src="/round-live.jpg" width={1137} height={740} alt="A live round: candles, your range, the timer and the ranking" sizes="(max-width: 760px) 100vw, 60vw" />
+          <Image src="/round-live.jpg" width={1170} height={712} alt="A live round: candles, your range, the timer and the ranking" sizes="(max-width: 760px) 100vw, 60vw" />
         </section>
         <Slide title="The fee is a real choice" line="Random order flow, drawn after the seats are filled, decides which fee pays.">
           <Points items={[
@@ -87,7 +87,7 @@ export default function Page() {
           <Link href="/verify">Verify a round</Link>
         </Slide>
         <Slide title="Live on Solana devnet" line="Open the program and the Crowns on Solana Explorer.">
-          <div className="counts"><p><strong>13</strong>rounds settled</p><p><strong>9</strong>Crowns minted</p><p><strong>149 of 149</strong>ticks equal to the reference</p></div>
+          <div className="counts"><p><strong>16</strong>rounds settled</p><p><strong>12</strong>Crowns minted</p><p><strong>149 of 149</strong>ticks equal to the reference</p></div>
           <ul className="proof-links">{PROOF.map(([what, url]) => <li key={what}><a href={url} target="_blank" rel="noreferrer">{what}</a></li>)}</ul>
         </Slide>
         <section className="slide last">

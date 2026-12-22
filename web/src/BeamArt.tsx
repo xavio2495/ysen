@@ -17,13 +17,13 @@ export function BeamArt({ width, bps, label, crop }: { width: number; bps: numbe
     <svg className="beam-art" viewBox={crop ? '330 20 540 540' : '0 0 1200 572'} role="img" aria-label={label} data-in={Math.abs(bps) <= width}>
       <defs>
         <linearGradient id={`${id}cone`} x2="0" y2="1">
-          <stop stopColor="#d2d5ff" /><stop offset="0.12" stopColor="#b6bbfe" stopOpacity="0.9" />
-          <stop offset="0.5" stopColor="#6959f8" stopOpacity="0.45" /><stop offset="1" stopColor="#221c5c" stopOpacity="0.25" />
+          <stop stopColor="#fff4f2" /><stop offset="0.12" stopColor="#ff9a9a" stopOpacity="0.85" />
+          <stop offset="0.5" stopColor="#df083b" stopOpacity="0.45" /><stop offset="1" stopColor="#2a0a30" stopOpacity="0.2" />
         </linearGradient>
-        <linearGradient id={`${id}ray`} x2="0" y2="1"><stop stopColor="#d2d6ff" stopOpacity="0.8" /><stop offset="0.5" stopColor="#b2b6fe" stopOpacity="0.3" /><stop offset="1" stopColor="#b6bbfe" stopOpacity="0" /></linearGradient>
-        <radialGradient id={`${id}pool`}><stop stopColor="#fff" /><stop offset="0.6" stopColor="#cfd3ff" /><stop offset="0.88" stopColor="#8989ff" /><stop offset="1" stopColor="#433b9f" stopOpacity="0" /></radialGradient>
-        <radialGradient id={`${id}halo`}><stop stopColor="#c2c7fe" stopOpacity="0.75" /><stop offset="1" stopColor="#6865d6" stopOpacity="0" /></radialGradient>
-        <radialGradient id={`${id}ball`} cx="0.5" cy="0.62" r="0.62"><stop stopColor="#02010b" /><stop offset="0.72" stopColor="#15123c" /><stop offset="0.93" stopColor="#9395fe" /><stop offset="1" stopColor="#d0d3ff" /></radialGradient>
+        <linearGradient id={`${id}ray`} x2="0" y2="1"><stop stopColor="#ffcbc9" stopOpacity="0.8" /><stop offset="0.5" stopColor="#fba1a1" stopOpacity="0.3" /><stop offset="1" stopColor="#fba8a7" stopOpacity="0" /></linearGradient>
+        <radialGradient id={`${id}pool`}><stop stopColor="#fff" /><stop offset="0.6" stopColor="#ffc7c6" /><stop offset="0.88" stopColor="#f4626a" /><stop offset="1" stopColor="#920925" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}halo`}><stop stopColor="#ffd9d6" stopOpacity="0.6" /><stop offset="1" stopColor="#b02a3a" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}ball`} cx="0.5" cy="0.62" r="0.62"><stop stopColor="#090000" /><stop offset="0.72" stopColor="#1a1014" /><stop offset="0.93" stopColor="#f57478" /><stop offset="1" stopColor="#ffc7c6" /></radialGradient>
         <filter id={`${id}soft`} x="-20%" width="140%"><feGaussianBlur stdDeviation="7" /></filter>
         <filter id={`${id}blur`} x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" /></filter>
       </defs>
