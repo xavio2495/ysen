@@ -30,13 +30,15 @@ export function BeamArt({ width, bps, label, crop }: { width: number; bps: numbe
         <path d={`M${MID} ${TOP}L${MID - r} ${FLOOR}A${r} ${r * 0.13} 0 0 0 ${MID + r} ${FLOOR}Z`} fill={url('cone')} filter={url('soft')} />
         <path d={`M${MID} ${TOP}L${MID - r * 0.3} ${FLOOR - 170}L${MID - r * 0.12} ${FLOOR - 170}Z`} fill={url('ray')} filter={url('soft')} />
         <path d={`M${MID} ${TOP}L${MID + r * 0.14} ${FLOOR - 150}L${MID + r * 0.34} ${FLOOR - 150}Z`} fill={url('ray')} filter={url('soft')} />
-        <ellipse cx={MID} cy={FLOOR} rx={r * 1.08} ry={Math.max(9, r * 0.14)} fill={url('pool')} />
+        <ellipse className="pool" cx={MID} cy={FLOOR} rx={r * 1.08} ry={Math.max(9, r * 0.14)} fill={url('pool')} />
       </g>
-      <circle cx={MID} cy={TOP} r="92" fill={url('halo')} />
-      <path d={STAR} fill="#fff" transform={`translate(${MID - 30} ${TOP - 30}) scale(0.6)`} />
+      <circle className="halo" cx={MID} cy={TOP} r="92" fill={url('halo')} />
+      <g className="star"><path d={STAR} fill="#fff" transform={`translate(${MID - 30} ${TOP - 30}) scale(0.6)`} /></g>
       <g className="ball" style={{ transform: `translateX(${MID + Math.max(-EDGE, Math.min(EDGE, bps * UNIT))}px)` }}>
+        <g className="roll">
         <ellipse cy={FLOOR + 6} rx="30" ry="6" fill="#000" opacity="0.7" />
         <circle cy={FLOOR - 27} r="32" fill={url('ball')} />
+        </g>
       </g>
     </svg>
   )

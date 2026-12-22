@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BeamArt } from '../../BeamArt.tsx'
 import { RangeLesson } from '../../RangeLesson.tsx'
-import { StarWipe } from '../../Star.tsx'
 
 export const metadata: Metadata = { title: 'How it works' }
 
@@ -15,7 +14,6 @@ const SCENES = [
 export default function Page() {
   return (
     <main className="article">
-      <StarWipe />
       <div className="headline"><h1>Keep SOL in your light.</h1></div>
 
       <ul className="scenes">

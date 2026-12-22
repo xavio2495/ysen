@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { Beam } from '../browser.tsx'
+import { Beam } from '../Beam.tsx'
 
 export default function Landing() {
   return (
-    <main className="landing" data-live="true">
+    <main className="landing">
       <h1><span>Be the</span> <span>market maker.</span></h1>
       <Beam />
       <div className="go">

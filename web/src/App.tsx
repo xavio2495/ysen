@@ -40,7 +40,7 @@ function Floor({ game }: { game: Game }) {
   const reference = market ? scenarios.find((s) => s.id === market)?.prices[0] : live
 
   return (
-    <div data-live={!over}>
+    <div>
       <div className="top">
         <p className="link" data-state={feed.connection}>
           {{ live: 'Live SOL price connected', connecting: 'Connecting to the live price', down: 'Connection lost, reconnecting' }[feed.connection]}

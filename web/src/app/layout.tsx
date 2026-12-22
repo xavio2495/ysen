@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import '@fontsource-variable/geist'
+import { Light } from '../Light.tsx'
 import { STAR } from '../Star.tsx'
 import './globals.css'
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en">
       <body>
         <a className="skip" href="#content">Skip to content</a>
+        <Light />
         <div className="shell">
           <header className="site">
             <Link className="logo" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STAR} /></svg>Ysen</Link>

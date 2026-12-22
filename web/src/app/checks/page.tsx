@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { StarWipe } from '../../Star.tsx'
 
 export const metadata: Metadata = { title: 'On chain' }
 
@@ -19,7 +18,6 @@ const STEPS = [
 export default function Page() {
   return (
     <main className="article">
-      <StarWipe />
       <div className="headline"><h1>The program keeps the score.</h1></div>
 
       <dl className="facts">
