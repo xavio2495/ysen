@@ -1,0 +1,30 @@
+[package]
+name = "ysen"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=1.0.2"
+anchor-spl = "=1.0.2"
+bytemuck = { version = "1", features = ["min_const_generics"] }
+# Scheduled-instruction types the SDK does not re-export.
+hydra-api = "0.2"
+# 0.20+ requires Anchor 1.2.2
+ephemeral-rollups-sdk = { version = "=0.18.3", features = ["anchor", "crank", "vrf"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
