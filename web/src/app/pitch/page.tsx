@@ -59,7 +59,7 @@ export default function Page() {
         </Slide>
         <section className="slide pair shot">
           <div><h2>Both sides, live</h2><p>Fees in cyan, losses in pink, for your range and every rival’s, at every price.</p></div>
-          <Image src="/round-live.jpg" width={1170} height={780} alt="A live round: candles, your range, the timer and the ranking" sizes="(max-width: 760px) 100vw, 60vw" />
+          <Image src="/round-live.jpg" width={1170} height={714} alt="A live round: candles, your range, the timer and the ranking" sizes="(max-width: 760px) 100vw, 60vw" />
         </section>
         <Slide title="The fee is a real choice" line="Random order flow, drawn after the seats are filled, decides which fee pays.">
           <Points items={[

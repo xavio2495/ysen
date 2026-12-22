@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Passage />
         <div className="shell">
           <header className="site">
-            <Link className="logo" href="/"><Image src="/logo.svg" width={28} height={28} alt="" unoptimized priority />Ysen</Link>
+            <Link className="logo" href="/"><Image src="/logo.svg" width={36} height={36} alt="Ysen home" unoptimized priority /></Link>
             <nav aria-label="Main">
               <Link href="/how-it-works">How it works</Link>
               <Link href="/crowns">Leaderboard</Link>

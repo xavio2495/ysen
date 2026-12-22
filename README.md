@@ -1,7 +1,5 @@
 <div align="center">
 
-<img width="120" alt="Ysen: a letter Y crossed by a shooting star" src="web/public/logo.svg" />
-
 # Ysen
 
 ### **Be the market maker: a one-minute arena on Solana where the best liquidity range wins.**
