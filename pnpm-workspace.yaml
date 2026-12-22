@@ -1,0 +1,10 @@
+packages:
+  - packages/*
+  - web
+allowBuilds:
+  # optional native speedups for Node websockets; the browser never uses them
+  bufferutil: false
+  utf-8-validate: false
+  # native image and lint helpers; not needed
+  sharp: false
+  unrs-resolver: false

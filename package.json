@@ -1,0 +1,14 @@
+{
+  "name": "ysen",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cargo-build-sbf --arch v3 && pnpm build:idl",
+    "build:idl": "mkdir -p target/idl target/types && anchor idl build -o target/idl/ysen.json -t target/types/ysen.ts",
+    "web": "pnpm --filter @ysen/web dev"
+  },
+  "packageManager": "pnpm@11.13.1",
+  "devDependencies": {
+    "@solana/web3.js": "^1.99.0"
+  }
+}

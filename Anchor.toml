@@ -1,0 +1,19 @@
+[toolchain]
+anchor_version = "1.0.2"
+package_manager = "pnpm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+ysen = "3Ay6AfQPC6pQzRuPKrsafHvAzSxQr7XttZ1XcVH4StNg"
+
+[programs.localnet]
+ysen = "3Ay6AfQPC6pQzRuPKrsafHvAzSxQr7XttZ1XcVH4StNg"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/ysen-devnet.json"
+
+[hooks]
