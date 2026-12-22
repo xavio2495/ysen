@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { type Arena, FINISHED, PLAYER } from './arena.ts'
 import { solana } from './chain.ts'
 import { useFeed } from './feed.ts'
-import { money, TIER_NAME, trader, usd } from './format.ts'
+import { money, trader } from './format.ts'
 import { arenaAddress, crownAddress } from './program.ts'
 import { Solid } from './Solid.tsx'
 
@@ -28,22 +28,17 @@ export function Results() {
   if (!arena) return <p className="opening" role="status">Reading the results from the rollup…</p>
   if (!rounds.length) return <p className="opening">No round has finished yet. <Link href="/play">Play the first one</Link></p>
   return (
-    <ol className="results">
-      {rounds.map((r) => {
+    <ol className="bento results">
+      {rounds.slice(0, 9).map((r) => {
         const crown = r.winnerKind === PLAYER ? crownAddress(arenaKey, r.round).toBase58() : undefined
         const who = trader({ owner: r.winner, kind: r.winnerKind, tier: r.tierBps } as Arena['seats'][number], r.winnerSeat, '')
         return (
-          <li key={String(r.round)}>
+          <li className="tile" key={String(r.round)}>
             <Solid who={who} />
-            <div>
-              <h2>{who.name}</h2>
-              <p>Round {String(r.round)}, {MARKET[r.scenario] ?? 'Replay'}</p>
-            </div>
+            <h2>{who.name}</h2>
             <p className="score">{money(r.score, true)}</p>
-            <p>{usd(r.lo)} to {usd(r.hi)}, {TIER_NAME[r.tierBps as keyof typeof TIER_NAME]} fee</p>
-            {crown && minted.has(crown)
-              ? <a href={`https://explorer.solana.com/address/${crown}?cluster=devnet`} target="_blank" rel="noreferrer">Crown card</a>
-              : <span>{crown ? 'Player' : 'House'}</span>}
+            <p>Round {String(r.round)}, {MARKET[r.scenario] ?? 'Replay'}</p>
+            {crown && minted.has(crown) && <a href={`https://explorer.solana.com/address/${crown}?cluster=devnet`} target="_blank" rel="noreferrer">Crown card</a>}
           </li>
         )
       })}

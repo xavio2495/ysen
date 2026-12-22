@@ -10,6 +10,7 @@ import { ranking, type Replay, replay, strength } from './replay.ts'
 import { Scores } from './Scores.tsx'
 import { Solid } from './Solid.tsx'
 import { STAR, StarWipe } from './Star.tsx'
+import { Tabs } from './Tabs.tsx'
 import { Verify } from './Verify.tsx'
 
 const params = new URLSearchParams(location.search)
@@ -53,7 +54,7 @@ function Floor({ game }: { game: Game }) {
         </p>
       )}
 
-      <main>
+      <main className="play">
         <Headline arena={arena} seat={seat} recording={recording?.name} />
         {(game.error ?? feed.problem) && <p className="alert" role="alert">{game.error ?? feed.problem}</p>}
         <div className="desk">
@@ -87,23 +88,19 @@ function Floor({ game }: { game: Game }) {
               <Lobby {...{ game, market, setMarket, range, setRange, tier, setTier, reference, seat }} />
             )}
           </aside>
+          {arena && arena.tickCount > 0 && (
+            <Tabs
+              label="This round"
+              tabs={[
+                { name: over ? 'Ranking' : 'Who is ahead', body: <Scores arena={arena} me={me} final={over || isDone(arena)} /> },
+                { name: 'Order flow', body: <Events scored={scored} seat={seat} /> },
+                { name: 'Proof', body: <><Verify arena={arena} me={me} snapshots={feed.snapshots} demo={demo} />{!demo && <Transactions game={game} />}</> },
+              ]}
+            />
+          )}
         </div>
-
-        {arena && arena.tickCount > 0 && (
-          <>
-            <div className="floor">
-              <Scores arena={arena} me={me} final={over || isDone(arena)} />
-              <div className="tape">
-                <Events scored={scored} seat={seat} />
-                {!demo && <Transactions game={game} />}
-              </div>
-            </div>
-            <Proof arena={arena} game={game} />
-          </>
-        )}
       </main>
 
-      {!demo && <p className="note"><a href="?demo">Practise in a local simulation</a></p>}
     </div>
   )
 }
@@ -423,11 +420,10 @@ function Events({ scored, seat }: { scored?: Replay; seat: number }) {
     else events.push({ tick, whale: false, pools, times: 1 })
   })
   return (
-    <section>
-      <h2>Order flow</h2>
+    <>
       {events.length ? (
         <ol className="events">
-          {events.slice(-6).reverse().map((e) => (
+          {events.slice(-10).reverse().map((e) => (
             <li key={`${e.tick}${e.whale}`} data-whale={e.whale}>
               <span>{e.tick}</span>
               <strong>{e.whale ? `Whale, ${WHALE_MULT}× volume` : `Snipers${e.times > 1 ? `, ${e.times} times` : ''}`}</strong>
@@ -436,7 +432,7 @@ function Events({ scored, seat }: { scored?: Replay; seat: number }) {
           ))}
         </ol>
       ) : <p className="hint">Everyday trades so far</p>}
-    </section>
+    </>
   )
 }
 
@@ -454,15 +450,5 @@ function Transactions({ game }: { game: Game }) {
           ))}
       </ul>
     </section>
-  )
-}
-
-function Proof({ arena, game }: { arena: Arena; game: Game }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <details className="proof" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary>Verify this round</summary>
-      {open && <Verify arena={arena} me={game.me} snapshots={game.feed.snapshots} demo={demo} />}
-    </details>
   )
 }

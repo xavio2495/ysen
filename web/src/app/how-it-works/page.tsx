@@ -6,44 +6,28 @@ import { RangeLesson } from '../../RangeLesson.tsx'
 export const metadata: Metadata = { title: 'How it works' }
 
 const SCENES = [
-  { width: 22, bps: 4, title: 'In your light, you earn', text: 'Every trade pays you a fee.' },
-  { width: 14, bps: 27, title: 'Outside, you don’t', text: 'Move your range once per round.' },
-  { width: 34, bps: 20, title: 'Every move costs', text: 'Faster traders take your old price.' },
+  { width: 22, bps: 4, title: 'In your light, you earn' },
+  { width: 14, bps: 27, title: 'Outside, you don’t' },
+  { width: 34, bps: 20, title: 'Every move costs' },
 ]
 
 export default function Page() {
   return (
-    <main className="article">
-      <div className="headline"><h1>Keep SOL in your light.</h1></div>
-
-      <ul className="scenes">
-        {SCENES.map((s) => (
-          <li key={s.title}>
-            <BeamArt width={s.width} bps={s.bps} crop label="" />
-            <h2>{s.title}</h2>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ul>
-
-      <section>
-        <h2>Narrow earns more, and loses more</h2>
-        <RangeLesson />
+    <main className="bento lessons">
+      <h1>Keep SOL in your light</h1>
+      {SCENES.map((s) => (
+        <section className="tile scene" key={s.title}>
+          <BeamArt width={s.width} bps={s.bps} crop label="" />
+          <h2>{s.title}</h2>
+        </section>
+      ))}
+      <section className="tile wide" aria-label="Narrow earns more, and loses more"><RangeLesson /></section>
+      <section className="tile sum">
+        <p className="gain">Fees</p>
+        <p className="cost"><span aria-label="minus">−</span> Losses</p>
+        <p className="net"><span aria-label="equals">=</span> Score</p>
+        <Link className="button primary" href="/play">Play a round</Link>
       </section>
-
-      <section>
-        <h2>Your score</h2>
-        <div className="sum">
-          <p className="gain" style={{ flexGrow: 5 }}>Fees</p>
-          <span aria-label="minus">−</span>
-          <p className="cost" style={{ flexGrow: 3 }}>Losses to price moves</p>
-          <span aria-label="equals">=</span>
-          <p className="net" style={{ flexGrow: 2 }}>Score</p>
-        </div>
-        <p className="note">Measured against the same money spread over every price. Best score after 60 seconds wins a Crown.</p>
-      </section>
-
-      <Link className="button primary" href="/play">Play a round</Link>
     </main>
   )
 }

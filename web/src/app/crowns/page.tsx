@@ -5,10 +5,8 @@ export const metadata: Metadata = { title: 'Crowns' }
 
 export default function Page() {
   return (
-    <main>
-      <div className="headline">
-        <h1>Latest winners</h1>
-      </div>
+    <main className="winners">
+      <h1>Latest winners</h1>
       <Results />
     </main>
   )

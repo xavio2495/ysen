@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import '@fontsource-variable/geist'
 import { Account } from '../browser.tsx'
-import { Light } from '../Light.tsx'
+import { Passage } from '../Passage.tsx'
 import { STAR } from '../Star.tsx'
 import './globals.css'
 
@@ -21,25 +21,28 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en">
       <body>
         <a className="skip" href="#content">Skip to content</a>
-        <Light />
+        <Passage />
         <div className="shell">
           <header className="site">
             <Link className="logo" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STAR} /></svg>Ysen</Link>
             <nav aria-label="Main">
               <Link href="/how-it-works">How it works</Link>
               <Link href="/crowns">Crowns</Link>
-              <Link href="/verify">Verify</Link>
-              <Link href="/checks">On chain</Link>
-              <a href="https://github.com/xavio2495/ysen">GitHub</a>
             </nav>
             <Link className="button" href="/play">Play</Link>
             <Account />
+            <button className="burger" type="button" popoverTarget="menu" aria-label="Menu"><i /><i /></button>
+            <nav id="menu" className="tray" popover="auto" aria-label="More">
+              <Link className="small-only" href="/how-it-works">How it works</Link>
+              <Link className="small-only" href="/crowns">Crowns</Link>
+              <Link href="/verify">Verify a round</Link>
+              <Link href="/pitch">Pitch</Link>
+              <a href="/play?demo">Practice mode</a>
+              <a href="https://github.com/xavio2495/ysen">GitHub</a>
+              <p>Runs on Solana devnet, with real SOL prices. The score uses <a href="https://arxiv.org/abs/2208.06046">loss-versus-rebalancing</a> by Milionis, Moallemi, Roughgarden and Zhang.</p>
+            </nav>
           </header>
           <div id="content">{children}</div>
-          <footer>
-            <p>Solana devnet. Real SOL prices, random order flow.</p>
-            <p>Score based on <a href="https://arxiv.org/abs/2208.06046">loss-versus-rebalancing</a> by Milionis, Moallemi, Roughgarden and Zhang.</p>
-          </footer>
         </div>
       </body>
     </html>
