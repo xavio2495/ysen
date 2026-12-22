@@ -15,13 +15,13 @@ export const usd = (p: number | bigint) =>
 export const percent = (bps: number) => `${bps < 0 ? '−' : '+'}${(Math.abs(bps) / 100).toFixed(2)}%`
 export const TIER_NAME = { 5: '0.05%', 30: '0.30%', 100: '1.00%' } as const
 
-const GUESTS = ['#5b8cff', '#8f7bff', '#c57dff', '#f08bf5', '#4fd0ff', '#7fa8ff']
+const GUESTS = ['#5b48e0', '#7a68ff', '#9d90ff', '#bdb4ff', '#6a58c9', '#8f86c4']
 const HOUSE = {
-  5: { code: 'Tina', colour: '#5b9bff', shape: 'cone' },
-  30: { code: 'Walt', colour: '#a58bff', shape: 'cylinder' },
-  100: { code: 'Tax', colour: '#f08bf5', shape: 'cube' },
+  5: { code: 'Tina', colour: '#6a55ff', shape: 'cone' },
+  30: { code: 'Walt', colour: '#a89cff', shape: 'cylinder' },
+  100: { code: 'Tax', colour: '#d9d4ff', shape: 'cube' },
 } as const
-export const YOU = { code: 'You', name: 'You', colour: '#22e6ea', shape: 'sphere', mine: true } as const
+export const YOU = { code: 'You', name: 'You', colour: '#8676ff', shape: 'sphere', mine: true } as const
 
 export type Trader = { name: string; code: string; colour: string; mine: boolean; shape: 'sphere' | 'cone' | 'cylinder' | 'cube' }
 export function trader(seat: Seat, index: number, me: string): Trader {

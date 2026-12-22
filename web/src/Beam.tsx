@@ -1,6 +1,6 @@
 'use client'
 import { range } from '@ysen/scorer'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BeamArt } from './BeamArt.tsx'
 import { LivePrice } from './browser.tsx'
 import { usd } from './format.ts'
@@ -11,14 +11,28 @@ import { strength } from './replay.ts'
 export function Beam() {
   const [{ now, offline }, setLive] = useState<Live>({})
   const [width, setWidth] = useState(20)
+  const box = useRef<HTMLDivElement>(null)
   const anchor = useRef<bigint>(undefined)
   anchor.current ??= now
   const bps = now && anchor.current ? (Number(now) / Number(anchor.current) - 1) * 10_000 : 0
   const inside = Math.abs(bps) <= width
   const size = `±${(width / 100).toFixed(2)}%`
 
+  // The scene leans towards the mouse. Only the view turns: the ball stays at the real price.
+  useEffect(() => {
+    const landing = box.current?.closest<HTMLElement>('.landing')
+    if (!landing || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const follow = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      landing.style.setProperty('--mx', String((e.clientX / innerWidth) * 2 - 1))
+      landing.style.setProperty('--my', String((e.clientY / innerHeight) * 2 - 1))
+    }
+    window.addEventListener('pointermove', follow, { passive: true })
+    return () => window.removeEventListener('pointermove', follow)
+  }, [])
+
   return (
-    <div className="beam">
+    <div className="beam" ref={box}>
       <LivePrice onChange={setLive} />
       <BeamArt width={width} bps={bps} label={`A light ${size} wide. The SOL price is ${inside ? 'inside' : 'outside'} it.`} />
       <dl className="readout">

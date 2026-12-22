@@ -1,19 +1,19 @@
 <div align="center">
 
-# Ysen
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="web/public/wordmark.svg" /><img width="320" alt="Ysen" src="media/wordmark-light.svg" /></picture></h1>
 
 ### **Be the market maker: a one-minute arena on Solana where the best liquidity range wins.**
 
 Pick a price range on SOL and a fee. A MagicBlock rollup scores every range on every tick, fees earned minus what arbitrage took, and the best one wins a Crown card on Solana.
 
 [![Network: Solana devnet](https://img.shields.io/badge/Network-Solana_devnet-222222?style=flat-square&logo=solana&logoColor=white)](#deployments)
-[![MagicBlock Ephemeral Rollup](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollup-3D5BFF?style=flat-square)](#why-magicblock)
-[![Hydra crank](https://img.shields.io/badge/Ticks-Hydra_crank-022949?style=flat-square)](#one-round-from-seat-to-crown)
-[![VRF order flow](https://img.shields.io/badge/Order_flow-VRF-022949?style=flat-square)](#one-tick)
-[![Magic Action](https://img.shields.io/badge/Crown-Magic_Action-022949?style=flat-square)](#one-round-from-seat-to-crown)
+[![MagicBlock Ephemeral Rollup](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollup-5B48E0?style=flat-square)](#why-magicblock)
+[![Hydra crank](https://img.shields.io/badge/Ticks-Hydra_crank-1E1660?style=flat-square)](#one-round-from-seat-to-crown)
+[![VRF order flow](https://img.shields.io/badge/Order_flow-VRF-1E1660?style=flat-square)](#one-tick)
+[![Magic Action](https://img.shields.io/badge/Crown-Magic_Action-1E1660?style=flat-square)](#one-round-from-seat-to-crown)
 [![Anchor 1.0.2](https://img.shields.io/badge/Anchor-1.0.2-222222?style=flat-square)](#reproduce-locally)
 [![Node 24](https://img.shields.io/badge/Node-24-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](#reproduce-locally)
-[![MagicBlock · Solana Blitz v11](https://img.shields.io/badge/MagicBlock-Solana_Blitz_v11-3D5BFF?style=flat-square)](#why-magicblock)
+[![MagicBlock · Solana Blitz v11](https://img.shields.io/badge/MagicBlock-Solana_Blitz_v11-5B48E0?style=flat-square)](#why-magicblock)
 
 **[Why](#why-it-matters)** · **[Try it](#try-it)** · **[How it works](#how-it-works)** · **[Scoring](#scoring)** · **[Feature → code → test](#feature--code--test)** · **[Proof](#proof-on-devnet)** · **[Reproduce](#reproduce-locally)** · **[Deployments](#deployments)**
 

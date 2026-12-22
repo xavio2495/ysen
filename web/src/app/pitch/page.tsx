@@ -32,7 +32,7 @@ export default function Page() {
     <main>
       <Deck>
         <section className="slide pair">
-          <div><h1>Ysen</h1><p>A one-minute market-making arena on Solana. Pick a price range, earn fees while SOL stays inside, and beat the house.</p></div>
+          <div><h1><Image src="/wordmark.svg" width={520} height={218} alt="Ysen" unoptimized /></h1><p>A one-minute market-making arena on Solana. Pick a price range, earn fees while SOL stays inside, and beat the house.</p></div>
           <BeamArt width={30} bps={6} crop label="A price inside a lit range" />
         </section>
         <Slide title="Why it matters" line="Every swap needs someone on the other side, quoting the price.">
@@ -58,8 +58,8 @@ export default function Page() {
           ]} />
         </Slide>
         <section className="slide pair shot">
-          <div><h2>Both sides, live</h2><p>Fees in cyan, losses in pink, for your range and every rival’s, at every price.</p></div>
-          <Image src="/round-live.jpg" width={1170} height={714} alt="A live round: candles, your range, the timer and the ranking" sizes="(max-width: 760px) 100vw, 60vw" />
+          <div><h2>Both sides, live</h2><p>Fees to the right, losses to the left, for your range and every rival’s, at every price.</p></div>
+          <Image src="/round-live.jpg" width={1137} height={740} alt="A live round: candles, your range, the timer and the ranking" sizes="(max-width: 760px) 100vw, 60vw" />
         </section>
         <Slide title="The fee is a real choice" line="Random order flow, drawn after the seats are filled, decides which fee pays.">
           <Points items={[
@@ -87,7 +87,7 @@ export default function Page() {
           <Link href="/verify">Verify a round</Link>
         </Slide>
         <Slide title="Live on Solana devnet" line="Open the program and the Crowns on Solana Explorer.">
-          <div className="counts"><p><strong>12</strong>rounds settled</p><p><strong>8</strong>Crowns minted</p><p><strong>149 of 149</strong>ticks equal to the reference</p></div>
+          <div className="counts"><p><strong>13</strong>rounds settled</p><p><strong>9</strong>Crowns minted</p><p><strong>149 of 149</strong>ticks equal to the reference</p></div>
           <ul className="proof-links">{PROOF.map(([what, url]) => <li key={what}><a href={url} target="_blank" rel="noreferrer">{what}</a></li>)}</ul>
         </Slide>
         <section className="slide last">
