@@ -11,7 +11,7 @@
     "test": "node --test test/*.test.ts"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
     "@solana/web3.js": "^1.99.0",
     "@ysen/scorer": "workspace:*",
     "buffer": "^6.0.3",

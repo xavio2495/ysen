@@ -1,10 +1,7 @@
 import type { Arena } from './arena.ts'
-import { money, NOTIONAL, TIER_NAME, trader, type Trader, usd } from './format.ts'
+import { money, NOTIONAL, TIER_NAME, trader, usd } from './format.ts'
+import { Solid } from './Solid.tsx'
 import { ranking } from './replay.ts'
-
-export const Jacket = ({ who }: { who: Pick<Trader, 'code' | 'colour'> }) => (
-  <span className="jacket" style={{ background: who.colour }} aria-hidden="true">{who.code}</span>
-)
 
 /** One bar per position: fees to the right of the line, losses to the left. */
 export function Scores({ arena, me, final }: { arena: Arena; me: string; final: boolean }) {
@@ -17,8 +14,9 @@ export function Scores({ arena, me, final }: { arena: Arena; me: string; final: 
       <header>
         <h2 id="scores-title">{final ? 'Final ranking' : 'Who is ahead'}</h2>
         <p>
-          Dollars on a notional {NOTIONAL} position. <span className="key loss">Arbitrage loss and costs</span>{' '}
-          <span className="key fee">Fees earned</span>
+          <span className="key loss">Losses</span>{' '}
+          <span className="key fee">Fees</span>{' '}
+          <span>on {NOTIONAL}</span>
         </p>
       </header>
       <ol>
@@ -28,7 +26,7 @@ export function Scores({ arena, me, final }: { arena: Arena; me: string; final: 
           const inside = s.lo <= lastPrice && lastPrice <= s.hi
           return (
             <li key={i} className={who.mine ? 'row mine' : 'row'}>
-              <Jacket who={who} />
+              <Solid who={who} />
               <div className="who">
                 <strong>{final && `${place + 1}. `}{who.name}</strong>
                 <span>{usd(s.lo)} to {usd(s.hi)}, {TIER_NAME[s.tier]} fee</span>
@@ -39,7 +37,7 @@ export function Scores({ arena, me, final }: { arena: Arena; me: string; final: 
               </div>
               <div className="split">
                 <span>{money(s.fees)} fees</span>
-                <span>{money(s.lvr)} arbitrage loss{s.cost > 0n && `, ${money(s.cost)} to move`}</span>
+                <span>{money(s.lvr + s.cost)} lost</span>
               </div>
               <output className="total">{money(s.score, true)}</output>
               {!final && <span className="inside" data-in={inside}>{inside ? 'In range' : 'Out of range'}</span>}
@@ -47,10 +45,10 @@ export function Scores({ arena, me, final }: { arena: Arena; me: string; final: 
           )
         })}
         <li className="row bench">
-          <span className="jacket" aria-hidden="true">0</span>
+          <span className="solid" />
           <div className="who">
-            <strong>Passive benchmark</strong>
-            <span>Same money across every price</span>
+            <strong>Baseline</strong>
+            <span>Money spread over every price</span>
           </div>
           <div className="bar" aria-hidden="true">
             <i className="loss" style={{ width: width(benchLvr) }} />
@@ -58,14 +56,11 @@ export function Scores({ arena, me, final }: { arena: Arena; me: string; final: 
           </div>
           <div className="split">
             <span>{money(benchFees)} fees</span>
-            <span>{money(benchLvr)} arbitrage loss</span>
+            <span>{money(benchLvr)} lost</span>
           </div>
-          <span className="total">Zero line</span>
+          <span className="total">$0.00</span>
         </li>
       </ol>
-      <p className="note">
-        Score = fees − arbitrage loss − moving cost, minus the same sum for the passive benchmark.
-      </p>
     </section>
   )
 }

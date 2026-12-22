@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="120" alt="Ysen: a yellow trading jacket" src="media/ysen.svg" />
+<img width="120" alt="Ysen: a four-point star" src="media/ysen.svg" />
 
 # Ysen
 
@@ -9,13 +9,13 @@
 Pick a price range on SOL and a fee. A MagicBlock rollup scores every range on every tick, fees earned minus what arbitrage took, and the best one wins a Crown card on Solana.
 
 [![Network: Solana devnet](https://img.shields.io/badge/Network-Solana_devnet-222222?style=flat-square&logo=solana&logoColor=white)](#deployments)
-[![MagicBlock Ephemeral Rollup](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollup-FFC83D?style=flat-square)](#why-magicblock)
-[![Hydra crank](https://img.shields.io/badge/Ticks-Hydra_crank-0F3431?style=flat-square)](#one-round-from-seat-to-crown)
-[![VRF order flow](https://img.shields.io/badge/Order_flow-VRF-0F3431?style=flat-square)](#one-tick)
-[![Magic Action](https://img.shields.io/badge/Crown-Magic_Action-0F3431?style=flat-square)](#one-round-from-seat-to-crown)
+[![MagicBlock Ephemeral Rollup](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollup-3D5BFF?style=flat-square)](#why-magicblock)
+[![Hydra crank](https://img.shields.io/badge/Ticks-Hydra_crank-022949?style=flat-square)](#one-round-from-seat-to-crown)
+[![VRF order flow](https://img.shields.io/badge/Order_flow-VRF-022949?style=flat-square)](#one-tick)
+[![Magic Action](https://img.shields.io/badge/Crown-Magic_Action-022949?style=flat-square)](#one-round-from-seat-to-crown)
 [![Anchor 1.0.2](https://img.shields.io/badge/Anchor-1.0.2-222222?style=flat-square)](#reproduce-locally)
 [![Node 24](https://img.shields.io/badge/Node-24-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)](#reproduce-locally)
-[![MagicBlock · Solana Blitz v11](https://img.shields.io/badge/MagicBlock-Solana_Blitz_v11-FFC83D?style=flat-square)](#why-magicblock)
+[![MagicBlock · Solana Blitz v11](https://img.shields.io/badge/MagicBlock-Solana_Blitz_v11-3D5BFF?style=flat-square)](#why-magicblock)
 
 **[Why](#why-it-matters)** · **[Try it](#try-it)** · **[How it works](#how-it-works)** · **[Scoring](#scoring)** · **[Feature → code → test](#feature--code--test)** · **[Proof](#proof-on-devnet)** · **[Reproduce](#reproduce-locally)** · **[Deployments](#deployments)**
 
@@ -67,7 +67,7 @@ The scorer runs inside the rollup, about 2.5 times a second, for every seat, wit
 1. **Two choices.** Drag a range, pick a fee: 0.05%, 0.30% or 1.00%. That is the whole strategy, and it is the real one.
 2. **Scored on chain, every tick.** The rollup program adds fees and subtracts the arbitrage loss for each seat, and compares it with passive liquidity spread over every price.
 3. **Luck nobody can pick.** The random seed arrives after the round has started, and each tick's order flow also depends on that tick's price.
-4. **A result you can recompute.** The account keeps every price, the seed and each range. **Verify one tick** scores the round again in your browser and compares it number by number.
+4. **A result you can recompute.** The account keeps every price, the seed and each range. **Recompute the round** scores the round again in your browser and compares it number by number.
 5. **Play first.** The browser makes a guest key. No wallet pop-up at any point.
 
 Around this, Ysen adds:
@@ -96,13 +96,13 @@ pnpm web                                    # opens the client on devnet
 
 1. **Press Play now and choose a market.** The live SOL price, or a replay.
 2. **Set your range and fee,** then take a seat and start the round.
-3. **Watch the score.** Fees in green, arbitrage loss in red, for every trader. Whales and snipers appear in the order flow list.
+3. **Watch the score.** Solid bars are fees and striped bars are losses, for every trader. Whales and snipers appear in the order flow list.
 4. **Move once,** if the price leaves you behind.
-5. **Check the result.** Open the Crown card on Solana, then press **Verify 100 random ticks**.
+5. **Check the result.** Open the Crown card on Solana, then press **Recompute the round**.
 
 ![A won round: the final ranking and the link to the Crown card](media/round-won.jpg)
 
-Open `/play?demo` to practise in a local simulation. `/how-it-works` explains the score, `/crowns` lists the latest rounds, and `/verify` recomputes the last one.
+Play at [ysen.xavio.dev](https://ysen.xavio.dev). Open `/play?demo` to practise in a local simulation. `/how-it-works` explains the score, `/crowns` lists the latest rounds, and `/verify` recomputes the last one.
 
 ## How it works
 

@@ -5,7 +5,7 @@ import { solana } from './chain.ts'
 import { useFeed } from './feed.ts'
 import { money, TIER_NAME, trader, usd } from './format.ts'
 import { arenaAddress, crownAddress } from './program.ts'
-import { Jacket } from './Scores.tsx'
+import { Solid } from './Solid.tsx'
 
 const arenaKey = arenaAddress(1n)
 const MARKET = ['Live SOL', 'Replay: crash', 'Replay: squeeze', 'Replay: chop']
@@ -34,7 +34,7 @@ export function Results() {
         const who = trader({ owner: r.winner, kind: r.winnerKind, tier: r.tierBps } as Arena['seats'][number], r.winnerSeat, '')
         return (
           <li key={String(r.round)}>
-            <Jacket who={who} />
+            <Solid who={who} />
             <div>
               <h2>{who.name}</h2>
               <p>Round {String(r.round)}, {MARKET[r.scenario] ?? 'Replay'}</p>
@@ -42,8 +42,8 @@ export function Results() {
             <p className="score">{money(r.score, true)}</p>
             <p>{usd(r.lo)} to {usd(r.hi)}, {TIER_NAME[r.tierBps as keyof typeof TIER_NAME]} fee</p>
             {crown && minted.has(crown)
-              ? <a href={`https://explorer.solana.com/address/${crown}?cluster=devnet`} target="_blank" rel="noreferrer">See the Crown card</a>
-              : <span>{crown ? 'Won by a player' : 'Won by the house'}</span>}
+              ? <a href={`https://explorer.solana.com/address/${crown}?cluster=devnet`} target="_blank" rel="noreferrer">Crown card</a>
+              : <span>{crown ? 'Player' : 'House'}</span>}
           </li>
         )
       })}

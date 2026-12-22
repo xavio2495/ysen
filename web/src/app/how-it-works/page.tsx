@@ -1,53 +1,48 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BeamArt } from '../../BeamArt.tsx'
 import { RangeLesson } from '../../RangeLesson.tsx'
+import { StarWipe } from '../../Star.tsx'
 
 export const metadata: Metadata = { title: 'How it works' }
+
+const SCENES = [
+  { width: 22, bps: 4, title: 'In your light, you earn', text: 'Every trade pays you a fee.' },
+  { width: 14, bps: 27, title: 'Outside, you don’t', text: 'Move your range once per round.' },
+  { width: 34, bps: 20, title: 'Every move costs', text: 'Faster traders take your old price.' },
+]
 
 export default function Page() {
   return (
     <main className="article">
-      <div className="headline">
-        <h1>You set the price. Traders come to you.</h1>
-        <p>
-          A market maker offers to buy and sell at all times. Each trade pays a fee. When the price moves, faster traders
-          take the old price first, and that costs the market maker money.
-        </p>
-      </div>
+      <StarWipe />
+      <div className="headline"><h1>Keep SOL in your light.</h1></div>
+
+      <ul className="scenes">
+        {SCENES.map((s) => (
+          <li key={s.title}>
+            <BeamArt width={s.width} bps={s.bps} crop label="" />
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
 
       <section>
-        <h2>Your range decides both</h2>
-        <p>A narrow range puts more money behind each price, so it earns more and loses more. Move the slider to see it.</p>
+        <h2>Narrow earns more, and loses more</h2>
         <RangeLesson />
       </section>
 
       <section>
-        <h2>A round takes one minute</h2>
-        <ol className="steps">
-          <li><strong>Take a seat.</strong> Choose a range and a fee: 0.05%, 0.30% or 1.00%. A lower fee attracts more trades.</li>
-          <li><strong>Start.</strong> House traders fill the free seats, and a random seed for the order flow arrives.</li>
-          <li><strong>Watch.</strong> The first price sets the ranges. Each of the next 149 prices scores every seat.</li>
-          <li><strong>Move once.</strong> You can centre your range on the current price one time, at a cost.</li>
-          <li><strong>Win.</strong> The best score at the end wins, and a winning player receives a Crown card.</li>
-        </ol>
-      </section>
-
-      <section>
-        <h2>The score</h2>
-        <p className="formula">score = fees − arbitrage loss − moving cost, minus the same sum for passive liquidity</p>
-        <p>
-          Passive liquidity spreads the same money over every price and never moves. A score above zero means your choices beat
-          it. The arbitrage loss is called loss-versus-rebalancing. Milionis, Moallemi, Roughgarden and Zhang define it in{' '}
-          <a href="https://arxiv.org/abs/2208.06046">their paper</a>.
-        </p>
-      </section>
-
-      <section>
-        <h2>Why it runs on a rollup</h2>
-        <p>
-          A fair score needs an update at every price. A MagicBlock Ephemeral Rollup makes those updates about every 400 ms,
-          with no fee for you, and commits the result to Solana when the round ends.
-        </p>
+        <h2>Your score</h2>
+        <div className="sum">
+          <p className="gain" style={{ flexGrow: 5 }}>Fees</p>
+          <span aria-label="minus">−</span>
+          <p className="cost" style={{ flexGrow: 3 }}>Losses to price moves</p>
+          <span aria-label="equals">=</span>
+          <p className="net" style={{ flexGrow: 2 }}>Score</p>
+        </div>
+        <p className="note">Measured against the same money spread over every price. Best score after 60 seconds wins a Crown.</p>
       </section>
 
       <Link className="button primary" href="/play">Play a round</Link>

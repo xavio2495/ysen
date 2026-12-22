@@ -15,17 +15,18 @@ export const usd = (p: number | bigint) =>
 export const percent = (bps: number) => `${bps < 0 ? '−' : '+'}${(Math.abs(bps) / 100).toFixed(2)}%`
 export const TIER_NAME = { 5: '0.05%', 30: '0.30%', 100: '1.00%' } as const
 
-const JACKETS = ['#ff8fc4', '#b7e36a', '#ff9f5a', '#ff7566', '#74bcff', '#c7a5ff']
-const HOUSE_CODE: Record<number, string> = { 5: 'TNA', 30: 'WLT', 100: 'TAX' }
+const GUESTS = ['#5b8cff', '#8f7bff', '#c57dff', '#f08bf5', '#4fd0ff', '#7fa8ff']
+const HOUSE = {
+  5: { code: 'Tina', colour: '#5b9bff', shape: 'cone' },
+  30: { code: 'Walt', colour: '#a58bff', shape: 'cylinder' },
+  100: { code: 'Tax', colour: '#f08bf5', shape: 'cube' },
+} as const
+export const YOU = { code: 'You', name: 'You', colour: '#22e6ea', shape: 'sphere', mine: true } as const
 
-export type Trader = { name: string; code: string; colour: string; mine: boolean }
+export type Trader = { name: string; code: string; colour: string; mine: boolean; shape: 'sphere' | 'cone' | 'cylinder' | 'cube' }
 export function trader(seat: Seat, index: number, me: string): Trader {
-  const mine = seat.owner === me
+  if (seat.owner === me) return YOU
   const house = houseName(seat)
-  return {
-    mine,
-    name: mine ? 'You' : (house ?? `Guest ${seat.owner.slice(0, 4)}`),
-    code: mine ? 'YOU' : house ? HOUSE_CODE[seat.tier] : seat.owner.slice(0, 3).toUpperCase(),
-    colour: mine ? '#ffc83d' : JACKETS[index],
-  }
+  if (house) return { mine: false, name: house, ...HOUSE[seat.tier] }
+  return { mine: false, name: `Guest ${seat.owner.slice(0, 4)}`, code: seat.owner.slice(0, 4), colour: GUESTS[index], shape: 'sphere' }
 }

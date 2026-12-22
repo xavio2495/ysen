@@ -6,7 +6,7 @@ import { type Check, compare, replay } from './replay.ts'
 
 const f = (n: number) => (n === 0 ? '0' : Math.abs(n) >= 0.001 ? n.toLocaleString('en', { maximumSignificantDigits: 5 }) : n.toExponential(3))
 
-type Report = { ok: boolean; text: string; wrong: Check[] }
+type Report = { ok: boolean; same: number; of: number; text: string; wrong: Check[] }
 
 export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: string; snapshots: ReadonlyMap<number, Arena>; demo: boolean }) {
   const r = useMemo(() => replay(arena), [arena])
@@ -40,19 +40,28 @@ export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: strin
     const all = states.flatMap((x) => compare(x, r))
     const wrong = all.filter((c) => c.account !== c.recomputed)
     const totals = `the ${over ? 'final' : 'latest'} totals`
-    const against = demo ? "the local simulation's own states (this checks the replay, not a chain)" : 'account states this browser received from the rollup during the round'
+    const against = demo ? "the local simulation’s own states, not a chain" : 'states received live from the rollup'
     const what = sample.length
-      ? `${sample.length} random ticks against ${against}, plus ${totals}`
-      : `${totals} only, after recomputing all ${last} ticks. No per-tick states were captured in this browser, because it was not connected while the round ran`
-    setReport({ ok: !wrong.length, wrong, text: `Compared ${what}: ${all.length - wrong.length} of ${all.length} numbers are identical, to the last unit.` })
+      ? `${sample.length} random ticks and ${totals}, against ${against}`
+      : `All ${last} ticks recomputed, then ${totals} compared with the ${source}`
+    setReport({ ok: !wrong.length, wrong, same: all.length - wrong.length, of: all.length, text: what })
   }
 
   return (
     <div className="verify">
-      <p>
-        The round stores every price, the random seed and each range. This page scores the round again from those, with the
-        reference scorer, and compares the result with the {source}.
-      </p>
+      {report ? (
+        <div className="verdict" role="status" data-ok={report.ok}>
+          <strong>{report.same.toLocaleString('en')} of {report.of.toLocaleString('en')}</strong>
+          <p>numbers match exactly</p>
+          <small>{report.text}</small>
+          {report.wrong.slice(0, 5).map((c, i) => <p key={i}>{c.label}: {demo ? 'simulation' : 'account'} {String(c.account)}, recomputed {String(c.recomputed)}</p>)}
+        </div>
+      ) : (
+        <button className="primary" type="button" onClick={verifyMany}>Recompute the round</button>
+      )}
+
+      <details className="ticks">
+      <summary>Look at one tick</summary>
       <div className="pick">
         <label>
           Tick <output>{tick}</output> of {last}
@@ -66,12 +75,12 @@ export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: strin
         </label>
       </div>
 
-      <p className="note">Dollar amounts are for a notional {NOTIONAL} position. L is the liquidity it buys, P the price, r the price move.</p>
+      <p className="note">On a {NOTIONAL} position. L is liquidity, P price, r the price move.</p>
       <dl className="working">
         <dt>Price move</dt>
         <dd>
           {usd(t.prev)} to {usd(t.cur)}
-          {(a !== t.prev || b !== t.cur) && `, of which ${usd(a)} to ${usd(b)} is inside the range`}
+          {a === b && t.prev !== t.cur ? ', all outside the range' : (a !== t.prev || b !== t.cur) && `, of which ${usd(a)} to ${usd(b)} is inside the range`}
         </dd>
         <dt>Arbitrage loss</dt>
         <dd>
@@ -87,7 +96,7 @@ export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: strin
               <span>= ${f(dollars(poolFee))} × {f(Number(s.liquidity) / 1e10)} ÷ {f(Number(t.depth) / 1e10)}</span>
               <b>= ${f(dollars(s.feeDelta))}</b> <small>exact: {String(s.feeDelta)}</small>
             </>
-          ) : 'The price ended this tick outside the range, so it earned nothing.'}
+          ) : 'Outside the range, so nothing.'}
           {t.flow.whale && <span>A whale traded on this tick.</span>}
         </dd>
       </dl>
@@ -114,17 +123,7 @@ export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: strin
         </p>
       )}
 
-      <button type="button" onClick={verifyMany}>Verify 100 random ticks</button>
-      {report && (
-        <div className="report" role="status" data-ok={report.ok}>
-          <p>{report.text}</p>
-          {report.wrong.slice(0, 5).map((c, i) => <p key={i}>{c.label}: {demo ? 'simulation' : 'account'} {String(c.account)}, recomputed {String(c.recomputed)}</p>)}
-        </div>
-      )}
-      <p className="note">
-        The loss formula is loss-versus-rebalancing, from “Automated Market Making and Loss-Versus-Rebalancing” by Milionis,
-        Moallemi, Roughgarden and Zhang (<a href="https://arxiv.org/abs/2208.06046">arXiv 2208.06046</a>).
-      </p>
+      </details>
     </div>
   )
 }
