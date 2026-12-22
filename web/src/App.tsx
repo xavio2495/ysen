@@ -94,7 +94,7 @@ function Floor({ game }: { game: Game }) {
               tabs={[
                 { name: over ? 'Ranking' : 'Who is ahead', body: <Scores arena={arena} me={me} final={over || isDone(arena)} /> },
                 { name: 'Order flow', body: <Events scored={scored} seat={seat} /> },
-                { name: 'Proof', body: <><Verify arena={arena} me={me} snapshots={feed.snapshots} demo={demo} />{!demo && <Transactions game={game} />}</> },
+                { name: 'Proof', body: <div className="proof-tab"><Verify brief arena={arena} me={me} snapshots={feed.snapshots} demo={demo} />{!demo && <Transactions game={game} />}</div> },
               ]}
             />
           )}

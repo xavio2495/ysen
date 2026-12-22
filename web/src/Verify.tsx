@@ -8,7 +8,7 @@ const f = (n: number) => (n === 0 ? '0' : Math.abs(n) >= 0.001 ? n.toLocaleStrin
 
 type Report = { ok: boolean; same: number; of: number; text: string; wrong: Check[] }
 
-export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: string; snapshots: ReadonlyMap<number, Arena>; demo: boolean }) {
+export function Verify({ arena, me, snapshots, demo, brief }: { arena: Arena; me: string; snapshots: ReadonlyMap<number, Arena>; demo: boolean; brief?: boolean }) {
   const r = useMemo(() => replay(arena), [arena])
   const last = r.ticks.length - 1
   const [picked, setPicked] = useState<number>()
@@ -42,7 +42,7 @@ export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: strin
     const totals = `the ${over ? 'final' : 'latest'} totals`
     const against = demo ? "the local simulation’s own states, not a chain" : 'states received live from the rollup'
     const what = sample.length
-      ? `${sample.length} random ticks and ${totals}, against ${against}`
+      ? `${sample.length} random ${sample.length === 1 ? 'tick' : 'ticks'} and ${totals}, against ${against}`
       : `All ${last} ticks recomputed, then ${totals} compared with the ${source}`
     setReport({ ok: !wrong.length, wrong, same: all.length - wrong.length, of: all.length, text: what })
   }
@@ -60,7 +60,7 @@ export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: strin
         <button className="primary" type="button" onClick={verifyMany}>Recompute the round</button>
       )}
 
-      <details className="ticks">
+      {!brief && <details className="ticks">
       <summary>Look at one tick</summary>
       <div className="pick">
         <label>
@@ -123,7 +123,7 @@ export function Verify({ arena, me, snapshots, demo }: { arena: Arena; me: strin
         </p>
       )}
 
-      </details>
+      </details>}
     </div>
   )
 }
