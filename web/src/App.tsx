@@ -46,9 +46,8 @@ function Floor({ game }: { game: Game }) {
   const reference = market ? scenarios.find((s) => s.id === market)?.prices[0] : live
 
   return (
-    <>
-      <header className="top">
-        <a className="logo" href={location.pathname + location.search}>Ysen</a>
+    <div data-live={!over}>
+      <div className="top">
         <p className="link" data-state={feed.connection}>
           {{ live: 'Live SOL price connected', connecting: 'Connecting to the live price', down: 'Connection lost, reconnecting' }[feed.connection]}
         </p>
@@ -56,7 +55,7 @@ function Floor({ game }: { game: Game }) {
           <Jacket who={{ code: 'YOU', colour: '#ffc83d' }} />
           {demo ? 'Local player' : <span title={me}>Guest {me.slice(0, 4)}…{me.slice(-4)}</span>}
         </p>
-      </header>
+      </div>
 
       {demo && (
         <p className="banner">
@@ -115,15 +114,8 @@ function Floor({ game }: { game: Game }) {
         {(!arena || arena.status === LOBBY) && <HowItWorks />}
       </main>
 
-      <footer>
-        <p>Solana devnet. Real SOL prices, with order flow drawn by verifiable randomness.</p>
-        <p>
-          Scoring uses loss-versus-rebalancing, from the paper by{' '}
-          <a href="https://arxiv.org/abs/2208.06046">Milionis, Moallemi, Roughgarden and Zhang</a>.
-          {!demo && <> <a href="?demo">Practise in a local simulation</a></>}
-        </p>
-      </footer>
-    </>
+      {!demo && <p className="note"><a href="?demo">Practise in a local simulation</a></p>}
+    </div>
   )
 }
 

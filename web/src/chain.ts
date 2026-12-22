@@ -7,7 +7,7 @@ import type { Crown, Game } from './game.ts'
 import { arenaAddress, crownAddress, joinFree, nextRound, rebalance, scenarioAddress, settle, start } from './program.ts'
 
 const rollup = new Connection(ER_HTTP, 'confirmed')
-const solana = new Connection('https://api.devnet.solana.com', 'confirmed')
+export const solana = new Connection('https://api.devnet.solana.com', 'confirmed')
 const SCENARIO_IDS = [1, 2, 3, 4, 5, 6, 7, 8]
 
 export const txUrl = (signature: string) =>
