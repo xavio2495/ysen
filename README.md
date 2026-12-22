@@ -94,7 +94,7 @@ node scripts/devnet.ts round 1 150 100      # crash replay, a range of ±1.50%, 
 pnpm web                                    # opens the client on devnet
 ```
 
-1. **Choose a market.** The live SOL price, or a replay.
+1. **Press Play now and choose a market.** The live SOL price, or a replay.
 2. **Set your range and fee,** then take a seat and start the round.
 3. **Watch the score.** Fees in green, arbitrage loss in red, for every trader. Whales and snipers appear in the order flow list.
 4. **Move once,** if the price leaves you behind.
@@ -102,7 +102,7 @@ pnpm web                                    # opens the client on devnet
 
 ![A won round: the final ranking and the link to the Crown card](media/round-won.jpg)
 
-Add `?demo` to the address to practise in a local simulation.
+Open `/play?demo` to practise in a local simulation. `/how-it-works` explains the score, `/crowns` lists the latest rounds, and `/verify` recomputes the last one.
 
 ## How it works
 
