@@ -1,4 +1,5 @@
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
+import { candles } from './candles.ts'
 import { percent, type Trader, usd } from './format.ts'
 
 /** Prices are plain dollars and `x` runs 0..1 across the board: this file only draws. */
@@ -6,11 +7,16 @@ export type Band = Trader & { from: number; to: number; lo: number; hi: number; 
 type Props = {
   label: string
   line: { x: number; y: number }[]
+  /** Joins the points of `line` that share a number into one candle. */
+  group(i: number): number
+  /** Dollars traded at each point of `line`. */
+  volume?: { size: number; whale: boolean }[]
+  /** Labels along the time axis. */
+  times?: { x: number; text: string }[]
   bands: Band[]
   centre: number
   /** Half of the visible price span, in bps. */
   span: number
-  marks?: { x: number; y: number }[]
   /** Present while a range is being picked. */
   handles?: { reference: number; loBps: number; hiBps: number; onChange(loBps: number, hiBps: number): void }
 }
@@ -18,13 +24,15 @@ type Props = {
 const MIN_WIDTH = 10
 const LIMIT = 5000
 const AXIS = 74
+/** One trader's bracket beside the plot. */
+const LANE = 20
 
 function niceStep(raw: number) {
   const unit = 10 ** Math.floor(Math.log10(raw))
   return unit * ([1, 2, 5].find((m) => m * unit >= raw) ?? 10)
 }
 
-export function Chart({ label, line, bands, centre, span, marks = [], handles }: Props) {
+export function Chart({ label, line, bands, centre, span, group, volume, times = [], handles }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [{ w, h }, setSize] = useState({ w: 800, h: 420 })
   const [dragging, setDragging] = useState<'lo' | 'hi'>()
@@ -34,16 +42,24 @@ export function Chart({ label, line, bands, centre, span, marks = [], handles }:
     return () => observer.disconnect()
   }, [])
 
-  const plot = w - AXIS
+  const others = bands.filter((b) => b.label && !b.mine)
+  const plot = w - AXIS - others.length * LANE
+  const foot = times.length ? 22 : 0
+  const strip = volume ? Math.min(64, h * 0.16) : 0
+  const ph = h - strip - foot
   const half = (centre * span) / 10_000
   const x = (f: number) => f * plot
-  const y = (p: number) => h / 2 - ((p - centre) / half) * (h / 2)
-  const step = niceStep((2 * half) / (h / 62))
+  const y = (p: number) => ph / 2 - ((p - centre) / half) * (ph / 2)
+  const step = niceStep((2 * half) / (ph / 62))
   const grid: number[] = []
   for (let p = Math.ceil((centre - half) / step) * step; p < centre + half; p += step) grid.push(p)
   const digits = Math.min(4, Math.max(2, Math.ceil(-Math.log10(step))))
   const last = line.at(-1)
-  const labelled = bands.filter((b) => b.label)
+  const bars = candles(line, group, volume)
+  const biggest = Math.max(...bars.map((c) => c.size), 1)
+  // As wide as a full candle, also while the newest one is still filling.
+  const pitch = Math.max(0, ...bars.slice(1).map((c, i) => c.x0 - bars[i].x0))
+  const wide = pitch ? Math.max(3, Math.min(16, x(pitch) * 0.62)) : 8
 
   function set(which: 'lo' | 'hi', bps: number) {
     const { loBps, hiBps, onChange } = handles!
@@ -55,8 +71,8 @@ export function Chart({ label, line, bands, centre, span, marks = [], handles }:
     if (!dragging || !handles) return
     const top = box.current!.getBoundingClientRect().top
     // Stops just short of the edge so the visible span never grows under the pointer.
-    const at = Math.max(h * 0.02, Math.min(h * 0.98, e.clientY - top))
-    set(dragging, ((centre + (1 - at / (h / 2)) * half) / handles.reference - 1) * 10_000)
+    const at = Math.max(ph * 0.02, Math.min(ph * 0.98, e.clientY - top))
+    set(dragging, ((centre + (1 - at / (ph / 2)) * half) / handles.reference - 1) * 10_000)
   }
   function key(e: KeyboardEvent, which: 'lo' | 'hi', value: number) {
     const move = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[e.key]
@@ -69,38 +85,70 @@ export function Chart({ label, line, bands, centre, span, marks = [], handles }:
     <div className="chart" ref={box} onPointerMove={drag} onPointerUp={() => setDragging(undefined)} onPointerCancel={() => setDragging(undefined)}>
       <svg width={w} height={h} role="group" aria-label={label}>
         <defs>
-          <clipPath id="plot"><rect width={plot} height={h} /></clipPath>
+          <clipPath id="plot"><rect width={plot} height={ph} /></clipPath>
+          <clipPath id="lanes"><rect x={plot} width={others.length * LANE} height={ph} /></clipPath>
         </defs>
         {grid.map((p) => (
           <g key={p} className="grid">
             <line x1={0} x2={plot} y1={y(p)} y2={y(p)} />
-            <text x={plot + 10} y={y(p)} dy="0.35em">{p.toFixed(digits)}</text>
+            <text x={w - AXIS + 10} y={y(p)} dy="0.35em">{p.toFixed(digits)}</text>
           </g>
         ))}
         <g clipPath="url(#plot)">
-          {bands.map((b, i) => {
+          {bands.filter((b) => b.mine).map((b, i) => {
             const top = y(b.hi)
             const height = Math.max(2, y(b.lo) - top)
             return (
-              <g key={i} className={b.mine ? 'band mine' : 'band'} style={{ color: b.colour }} data-in={b.inRange}>
+              <g key={i} className="band" data-in={b.inRange}>
                 <rect x={x(b.from)} width={Math.max(0, x(b.to - b.from))} y={top} height={height} className="fill" />
                 <line x1={x(b.from)} x2={x(b.to)} y1={top} y2={top} />
                 <line x1={x(b.from)} x2={x(b.to)} y1={top + height} y2={top + height} />
-                {/* Labels step sideways so nested ranges stay readable. */}
-                {b.label && (
-                  <text x={x(b.to) - 12 - labelled.indexOf(b) * 42} y={Math.min(h - 8, Math.max(16, top + 15))} textAnchor="end">{b.code}</text>
-                )}
+                {b.label && !handles && <text x={x(b.to) - 12} y={Math.min(ph - 8, Math.max(18, top + 18))} textAnchor="end">Your range</text>}
               </g>
             )
           })}
-          <polyline className="price" points={line.map((p) => `${x(p.x).toFixed(1)},${y(p.y).toFixed(1)}`).join(' ')} />
-          {marks.map((m) => (
-            <path key={m.x} className="whale" d={`M${x(m.x)} ${y(m.y) - 9}l6 -11h-12z`} />
-          ))}
-          {last && <circle className="now" cx={x(last.x)} cy={y(last.y)} r={5} />}
+          {last && <line className="level" x2={plot} y1={y(last.y)} y2={y(last.y)} />}
+          {bars.map((c) => {
+            const cx = x((c.x0 + c.x1) / 2)
+            const top = y(Math.max(c.open, c.close))
+            return (
+              <g key={c.x0} className="candle" data-up={c.close >= c.open}>
+                <line x1={cx} x2={cx} y1={y(c.high)} y2={y(c.low)} />
+                <rect x={cx - wide / 2} width={wide} y={top} height={Math.max(1.5, y(Math.min(c.open, c.close)) - top)} rx={1} />
+              </g>
+            )
+          })}
+        </g>
+        {volume && bars.map((c) => {
+          const cx = x((c.x0 + c.x1) / 2)
+          const tall = Math.max(1, (c.size / biggest) * (strip - 16))
+          return (
+            <g key={c.x0} className="volume" data-up={c.close >= c.open} data-whale={c.whale}>
+              <rect x={Math.max(0, cx - wide / 2)} width={wide} y={ph + strip - tall} height={tall} rx={1} />
+              {c.whale && plot > 420 && <text x={Math.max(18, cx)} y={ph + strip - tall - 4} textAnchor="middle">Whale</text>}
+            </g>
+          )
+        })}
+        {times.map((t) => <text key={t.x} className="time" x={x(t.x)} y={h - 6} textAnchor="middle">{t.text}</text>)}
+        <g clipPath="url(#lanes)">
+          {others.map((b, i) => {
+            const top = Math.max(2, y(b.hi))
+            const bottom = Math.min(ph - 2, y(b.lo))
+            const cx = plot + (i + 0.5) * LANE
+            const fits = bottom - top > 40
+            // A short bracket carries its name above it, or below when there is no room.
+            const at = fits ? (top + bottom) / 2 : top > 44 ? top - 22 : bottom + 22
+            return (
+              <g key={i} className="lane" style={{ color: b.colour }} data-in={b.inRange}>
+                <title>{`${b.name}: ${usd(b.lo)} to ${usd(b.hi)}`}</title>
+                <rect x={cx - 7} width={14} y={top} height={Math.max(3, bottom - top)} rx={4} />
+                <text transform={`translate(${cx} ${at}) rotate(-90)`} dy="0.35em" textAnchor="middle">{b.code}</text>
+              </g>
+            )
+          })}
         </g>
         {last && (
-          <g className="tag" transform={`translate(${plot + 2} ${Math.max(12, Math.min(h - 12, y(last.y)))})`}>
+          <g className="tag" transform={`translate(${w - AXIS + 2} ${Math.max(12, Math.min(ph - 12, y(last.y)))})`}>
             <rect y={-12} width={AXIS - 2} height={24} rx={3} />
             <text x={(AXIS - 2) / 2} dy="0.35em" textAnchor="middle">{last.y.toFixed(3)}</text>
           </g>

@@ -10,3 +10,4 @@ export const Play = dynamic(async () => { await import('./polyfill.ts'); return 
 export const LivePrice = dynamic(async () => { await import('./polyfill.ts'); return (await import('./LivePrice.tsx')).LivePrice }, { ssr })
 export const VerifyRound = dynamic(async () => { await import('./polyfill.ts'); return (await import('./VerifyRound.tsx')).VerifyRound }, { ssr, loading })
 export const Results = dynamic(async () => { await import('./polyfill.ts'); return (await import('./Results.tsx')).Results }, { ssr, loading })
+export const Account = dynamic(async () => { await import('./polyfill.ts'); return (await import('./Account.tsx')).Account }, { ssr, loading: () => <span className="me" /> })

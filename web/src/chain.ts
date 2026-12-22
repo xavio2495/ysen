@@ -14,7 +14,7 @@ export const txUrl = (signature: string) =>
   `https://explorer.solana.com/tx/${signature}?cluster=custom&customUrl=${encodeURIComponent(ER_HTTP)}`
 
 /** The guest key signs rollup transactions only and never holds funds. */
-function guestKey(): Keypair {
+export function guestKey(): Keypair {
   const slot = 'ysen.guest'
   try {
     const saved = localStorage.getItem(slot)

@@ -39,18 +39,13 @@ function Floor({ game }: { game: Game }) {
   const live = feed.prices.at(-1)?.price
   const reference = market ? scenarios.find((s) => s.id === market)?.prices[0] : live
 
+  const shown = arena && arena.tickCount > 0
+    ? { now: arena.lastPrice, from: arena.entryPrice }
+    : { now: reference, from: market ? undefined : feed.prices[0]?.price }
+  const change = shown.now !== undefined && shown.from ? (Number(shown.now) / Number(shown.from) - 1) * 100 : undefined
+
   return (
     <div>
-      <div className="top">
-        <p className="link" data-state={feed.connection}>
-          {{ live: 'Live SOL price connected', connecting: 'Connecting to the live price', down: 'Connection lost, reconnecting' }[feed.connection]}
-        </p>
-        <p className="me">
-          <Solid who={YOU} />
-          {demo ? 'Local player' : <span title={me}>Guest {me.slice(0, 4)}…{me.slice(-4)}</span>}
-        </p>
-      </div>
-
       {demo && (
         <p className="banner">
           <strong>Local simulation.</strong> This round runs only in your browser, with the same scoring code. Nothing is sent to a
@@ -63,6 +58,13 @@ function Floor({ game }: { game: Game }) {
         {(game.error ?? feed.problem) && <p className="alert" role="alert">{game.error ?? feed.problem}</p>}
         <div className="desk">
           <div className="board">
+            <p className="quote">
+              <span className="dot" data-state={feed.connection} title={CONNECTION[feed.connection]} />
+              <b>SOL/USD</b>
+              {shown.now !== undefined && <strong>{usd(shown.now)}</strong>}
+              {change !== undefined && <span data-up={change >= 0}>{change >= 0 ? '+' : '−'}{Math.abs(change).toFixed(2)}%</span>}
+              {feed.connection !== 'live' && <em role="status">{CONNECTION[feed.connection]}</em>}
+            </p>
             {arena && arena.tickCount > 0 ? (
               <RoundChart arena={arena} me={me} scored={scored} />
             ) : (
@@ -125,7 +127,11 @@ function Headline({ arena, seat, recording }: { arena?: Arena | null; seat: numb
   return <div className="headline"><h1>{running ? `Round ${arena.round}` : 'Pick your range'}</h1>{chip}</div>
 }
 
+const CONNECTION = { live: 'Live SOL price connected', connecting: 'Connecting to the live price', down: 'Reconnecting' }
+/** Prices per candle in a round. */
+const CANDLE = 5
 const LOBBY_WINDOW = 60_000
+const LOBBY_CANDLE = 2_000
 const NOW_AT = 0.6
 
 function LobbyChart({ prices, reference, replay, arena, me, pick }: {
@@ -137,7 +143,7 @@ function LobbyChart({ prices, reference, replay, arena, me, pick }: {
   pick?: { loBps: number; hiBps: number; set(r: { loBps: number; hiBps: number }): void }
 }) {
   const [zoom, setZoom] = useState<number>()
-  const base = zoom ?? (replay ? 200 : 40)
+  const base = zoom ?? (replay ? 200 : 20)
   const edge = pick ? Math.max(-pick.loBps, pick.hiBps) : 0
   const span = Math.max(base, edge * 1.02)
   // Holds still while the price wanders, so the board does not slide under the pointer.
@@ -146,8 +152,8 @@ function LobbyChart({ prices, reference, replay, arena, me, pick }: {
   const p = Number(reference) / 1e8
   if (Math.abs(p / held.current - 1) * 10_000 > span * 0.4 || replay || !held.current) held.current = p
   const now = prices.at(-1)?.at ?? 0
-  const line = prices
-    .filter((q) => q.at > now - LOBBY_WINDOW)
+  const seen = prices.filter((q) => q.at > now - LOBBY_WINDOW)
+  const line = seen
     .map((q) => ({ x: NOW_AT * (1 - (now - q.at) / LOBBY_WINDOW), y: Number(q.price) / 1e8 }))
   const at = (bps: number) => p * (1 + bps / 10_000)
   const bands: Band[] = (arena?.seats ?? []).map((s, i) => ({
@@ -159,6 +165,7 @@ function LobbyChart({ prices, reference, replay, arena, me, pick }: {
       <Chart
         label={`SOL price ${usd(p)} with the ranges for the next round`}
         line={replay ? [{ x: NOW_AT, y: p }] : line}
+        group={(i) => Math.floor((seen[i]?.at ?? 0) / LOBBY_CANDLE)}
         bands={bands}
         centre={held.current}
         span={span}
@@ -166,7 +173,7 @@ function LobbyChart({ prices, reference, replay, arena, me, pick }: {
       />
       <fieldset className="zoom">
         <legend>Zoom</legend>
-        {[40, 200, 1000].map((z) => (
+        {[20, 40, 200, 1000].map((z) => (
           <label key={z}><input type="radio" name="zoom" checked={base === z} onChange={() => setZoom(z)} />±{z / 100}%</label>
         ))}
       </fieldset>
@@ -195,8 +202,19 @@ function RoundChart({ arena, me, scored }: { arena: Arena; me: string; scored?: 
       return [piece(0, at, s.prevLo, s.prevHi), piece(at, 1, s.lo, s.hi)]
     })
     .sort((a, b) => Number(a.mine) - Number(b.mine))
-  const marks = scored?.ticks.flatMap((t, i) => (t.flow.whale ? [{ x: x(i), y: Number(t.cur) / 1e8 }] : []))
-  return <Chart label={`SOL price during the round, now ${usd(lastPrice)}, with every trader's range`} line={line} bands={bands} centre={entry} span={span} marks={marks} />
+  const volume = scored?.ticks.map((t) => ({
+    // A pool's fee is its trades times its fee rate.
+    size: t.flow.fee.reduce((sum, fee, i) => sum + Number(fee) / TIERS[i], 0),
+    whale: t.flow.whale,
+  }))
+  const seconds = Math.round((ticksTotal * Number(arena.intervalSlots)) / 100)
+  const times = [0.25, 0.5, 0.75].map((f) => ({ x: f, text: `0:${String(Math.round(seconds * f)).padStart(2, '0')}` }))
+  return (
+    <Chart
+      label={`SOL price during the round, now ${usd(lastPrice)}, with every trader's range`}
+      line={line} group={(i) => Math.floor(i / CANDLE)} volume={volume} times={times} bands={bands} centre={entry} span={span}
+    />
+  )
 }
 
 type LobbyProps = {
@@ -231,8 +249,8 @@ function Lobby({ game, market, setMarket, range, setRange, tier, setTier, refere
         Market
         <select value={market} onChange={(e) => setMarket(Number(e.target.value))}>
           <option value={0}>Live SOL price</option>
-          <optgroup label="Replay of recorded prices">
-            {playable.map((s) => <option key={s.id} value={s.id}>Replay: {s.name}</option>)}
+          <optgroup label="Replays">
+            {playable.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </optgroup>
         </select>
       </label>

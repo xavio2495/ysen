@@ -2,7 +2,7 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 
-const PIECES = '#content :is(h1, .link, .me, .board, .ticket, .beam-art, .readout > div, .beam > input, .go > *, .scenes li, .lesson, .sum > *, .chain li, .facts > div, .article h2, .note, .results li, .row, .tape section, .proof, .article > .button)'
+const PIECES = '#content :is(h1, .board, .ticket, .beam-art, .readout > div, .beam > input, .go > *, .scenes li, .lesson, .sum > *, .chain li, .facts > div, .article h2, .note, .results li, .row, .tape section, .proof, .article > .button)'
 const LEAVE = 420
 
 /**

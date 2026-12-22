@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import '@fontsource-variable/geist'
+import { Account } from '../browser.tsx'
 import { Light } from '../Light.tsx'
 import { STAR } from '../Star.tsx'
 import './globals.css'
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               <a href="https://github.com/xavio2495/ysen">GitHub</a>
             </nav>
             <Link className="button" href="/play">Play</Link>
+            <Account />
           </header>
           <div id="content">{children}</div>
           <footer>
