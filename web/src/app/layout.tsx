@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import '@fontsource-variable/geist'
 import { Account } from '../browser.tsx'
 import { Passage } from '../Passage.tsx'
-import { STAR } from '../Star.tsx'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: { default: 'Ysen: be the market maker', template: '%s | Ysen' },
   description:
     'Pick a price range on live SOL, earn trading fees while the price stays inside, and beat the other ranges before the bell.',
+  icons: '/logo.svg',
   openGraph: { siteName: 'Ysen', type: 'website' },
 }
 
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <Passage />
         <div className="shell">
           <header className="site">
-            <Link className="logo" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={STAR} /></svg>Ysen</Link>
+            <Link className="logo" href="/"><Image src="/logo.svg" width={28} height={28} alt="" unoptimized priority />Ysen</Link>
             <nav aria-label="Main">
               <Link href="/how-it-works">How it works</Link>
               <Link href="/crowns">Leaderboard</Link>

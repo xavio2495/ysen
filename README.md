@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="120" alt="Ysen: a four-point star" src="media/ysen.svg" />
+<img width="120" alt="Ysen: a letter Y crossed by a shooting star" src="web/public/logo.svg" />
 
 # Ysen
 
